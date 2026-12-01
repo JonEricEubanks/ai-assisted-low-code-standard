@@ -537,58 +537,14 @@ h1 span {
   text-transform: uppercase;
 }
 
-.video-frame {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 250px;
+.video-player {
+  display: block;
+  width: 100%;
   margin-top: 16px;
   overflow: hidden;
   border-radius: 22px;
-  background:
-    linear-gradient(135deg, rgba(9, 67, 99, 0.98), rgba(0, 127, 232, 0.82)),
-    linear-gradient(135deg, rgba(54, 196, 239, 0.2), transparent);
+  background: #094363;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-}
-
-.video-frame::before {
-  content: "";
-  position: absolute;
-  inset: 18px 28px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 16px;
-}
-
-.video-frame img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.video-overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(9, 67, 99, 0.08), rgba(9, 67, 99, 0.42)),
-    rgba(0, 127, 232, 0.04);
-}
-
-.video-play-button {
-  position: relative;
-  z-index: 1;
-  width: 68px;
-  height: 68px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
-  font-size: 1.8rem;
-  box-shadow: 0 18px 36px rgba(9, 67, 99, 0.26);
 }
 
 .video-card p {
@@ -1454,10 +1410,6 @@ footer a:focus-visible {
 
   .video-card {
     padding: 16px;
-  }
-
-  .video-frame {
-    height: 210px;
   }
 
   .video-actions {

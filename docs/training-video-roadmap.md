@@ -104,7 +104,7 @@ Production requirements:
 
 - 1920×1080 recording canvas
 - 30 frames per second
-- captions and transcript required
+- captions recommended; transcript optional for the overview video
 - no autoplay when embedded
 - cursor highlight only when selecting a route
 - narration pace of approximately 135 words per minute
@@ -184,7 +184,7 @@ Screenshot rules:
 3. [x] Capture the six storyboard screenshots.
 4. Validate labels and flow with three developers.
 5. Produce the overview video first.
-6. Add the video URL and transcript to the homepage.
+6. Embed the approved overview video on the homepage; add a transcript if one is available.
 7. Add additional short videos only where usability testing identifies confusion.
 
 ## Success criteria
