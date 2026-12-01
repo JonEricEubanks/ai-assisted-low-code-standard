@@ -216,6 +216,16 @@ class TrainingPortalTests(unittest.TestCase):
         styles = (ROOT / "docs/guide/guide.css").read_text(encoding="utf-8")
         self.assertIn(".guide-embed .guide-content", styles)
 
+    def test_published_guide_reads_markdown_from_repository_root(self) -> None:
+        source = (ROOT / "docs/guide/guide.js").read_text(encoding="utf-8")
+        raw_root = (
+            "https://raw.githubusercontent.com/"
+            "JonEricEubanks/ai-assisted-low-code-standard/main/"
+        )
+        self.assertIn(f'"{raw_root}"', source)
+        self.assertIn('new URL(documentPath, repoRoot)', source)
+        self.assertIn('window.location.hostname === "jonericeubanks.github.io"', source)
+
 
 if __name__ == "__main__":
     unittest.main()

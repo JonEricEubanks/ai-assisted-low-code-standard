@@ -24,7 +24,13 @@ const params = new URLSearchParams(window.location.search);
 const documentPath = params.get("doc") || "";
 const embedded = params.get("embed") === "1";
 const content = document.querySelector("#guide-content");
-const repoRoot = new URL("../../", window.location.href);
+const rawRepositoryRoot = new URL(
+  "https://raw.githubusercontent.com/JonEricEubanks/ai-assisted-low-code-standard/main/",
+);
+const repoRoot =
+  window.location.hostname === "jonericeubanks.github.io"
+    ? rawRepositoryRoot
+    : new URL("../../", window.location.href);
 const quickPathLink = document.querySelector("#quick-path-link");
 const quickPathByDocument = {
   "standards/power-apps.md": "../platform/index.html?type=power-apps",
@@ -81,7 +87,7 @@ function slugify(value) {
 }
 
 function sourceUrl() {
-  return new URL(`../../${documentPath}`, window.location.href);
+  return new URL(documentPath, repoRoot);
 }
 
 function resolveLink(target) {
@@ -100,7 +106,11 @@ function resolveLink(target) {
     return "#";
   }
 
-  if (resolved.origin !== window.location.origin || !resolved.pathname.endsWith(".md")) {
+  if (
+    resolved.origin !== repoRoot.origin ||
+    !resolved.pathname.startsWith(repoRoot.pathname) ||
+    !resolved.pathname.endsWith(".md")
+  ) {
     return resolved.href;
   }
 
