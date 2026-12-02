@@ -24,27 +24,38 @@ Each rule maps an observable requirement to a component choice. Never select a c
 
 ## Data layer
 
-**SharePoint is the default data layer for every solution that uses Power Automate.**
+**SharePoint is always the data layer for every solution that uses Power Automate. This rule has no exceptions.**
 
 **If** the solution includes Power Automate
-**then** store the solution's data in SharePoint: a list for structured records and a document library for files
-**because** every MGP client already has SharePoint in Microsoft 365 at no added license cost, and it integrates with Power Automate through standard connectors
-**unless** an approved architecture decision record documents a threshold below (volume, relational integrity, row-level security, transactions) and its licensing impact.
+**then** store the solution's data in SharePoint: lists for structured records and document libraries for files
+**because** every MGP client already has SharePoint in Microsoft 365 at no added license cost, and it integrates with Power Automate through standard connectors.
+
+Dataverse, SQL, Excel workbooks, capture-tool layers, and any other store are never the data layer for a Power Automate solution. An architecture decision record cannot override this rule.
+
+When a requirement pushes against SharePoint limits, solve it inside SharePoint and record the design in the architecture decision record:
+
+- **Volume:** indexed columns, filtered views under the 5,000-item list view threshold, and archive lists or libraries for closed records
+- **Relationships:** separate lists joined by lookup columns or stored IDs, with integrity checks in the flow
+- **Row-level access:** separate lists or libraries per audience, item-level permissions set by flow for small volumes, or audience-specific views
+- **Transactions:** idempotent flows with status columns, retry, and failure routing
+
+If a requirement still cannot be met in SharePoint, stop and return the request to intake for re-scope. Do not switch to another data store.
 
 **If** a capture tool keeps its own copy of submissions (for example, Survey123 hosted feature layers or Microsoft Forms responses)
 **then** a flow copies each submission and its files into SharePoint, and the SharePoint copy is the solution's working record
-**because** staff, reporting, normalization, and export then use one governed store
-**unless** an approved architecture decision record keeps the data in the capture tool. In either case, record the retention of the capture tool's copy as a records decision.
+**because** staff, reporting, normalization, and export then use one governed store.
+
+The capture tool's copy is transient intake only. Staff never work from it. Record its retention and purge owner as a records decision.
 
 **If** Power Automate connects to Survey123
 **then** use the standard **Survey123** connector, and prove during architecture that standard actions can move submission files into SharePoint. Survey123's **Create report** action, for example, can produce a PDF that a flow saves to the library.
 **because** the ArcGIS Connectors for Power Automate and the HTTP action are premium, and attachment URLs on secured layers may require a token
-**unless** premium licensing is approved at intake. If no standard path is proven, record the gap and the fallback (for example, a staff download step) in the architecture decision record.
+**unless** premium licensing is approved at intake. Either way, files still land in the SharePoint library. If no standard path is proven, record the gap and the fallback (for example, staff download the files and upload them into the SharePoint item) in the architecture decision record.
 
 **If** the solution tracks a business entity with a lifecycle and status
 **then** a SharePoint list
 **because** it provides versioning, permissions, views, and native Power Platform integration without additional licensing
-**unless** the entity exceeds roughly 100,000 active items, requires complex relational integrity, requires row-level security at scale, or requires true transactional behavior — in which case escalate to Dataverse through an approved architecture decision record and record the licensing impact.
+**unless** the solution does not use Power Automate and the entity exceeds roughly 100,000 active items, requires complex relational integrity, requires row-level security at scale, or requires true transactional behavior. Only then escalate to Dataverse and record the licensing impact. A Power Automate solution stays in SharePoint and uses the in-SharePoint designs above.
 
 **If** the solution stores photos or documents as evidence
 **then** a document library with content types and metadata
@@ -165,7 +176,8 @@ The default shape is a starting hypothesis, not a design. It is replaced by the 
 
 - Naming a component without naming the requirement
 - Choosing Dataverse without recording the licensing impact
-- Keeping Power Automate solution data outside SharePoint without an approved architecture decision record
+- Keeping Power Automate solution data anywhere other than SharePoint, including through an architecture decision record
+- Letting staff work from a capture tool's copy instead of the SharePoint record
 - Exporting to a legacy system without a field-mapping contract
 - Promising offline capability without confirming device management and data volume
 - Assuming an existing identity group exists without verification
