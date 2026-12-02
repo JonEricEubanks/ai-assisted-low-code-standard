@@ -153,7 +153,7 @@ Phase 1 only. Later phases are named but not designed.
 
 **Deferred to Phase 2:** enforcement case management, adjudication outcome tracking, fines, court actions, and case resolution. Reason: IR-10 and IR-11 depend on a records decision, an external-integration decision, and a financial-handling decision that are all currently unknown.
 
-**Not recommended:** Dataverse at this stage. No requirement yet forces it. Revisit if property or inspection volume, row-level security, or relational integrity requirements emerge during discovery.
+**Not permitted:** Dataverse. This solution uses Power Automate, so its data stays in SharePoint. If property or inspection volume, row-level security, or relational integrity needs emerge during discovery, design them inside SharePoint (indexed views, archive lists, lookups, per-audience lists) or re-scope.
 
 ---
 
