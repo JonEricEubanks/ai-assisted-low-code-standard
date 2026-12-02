@@ -67,9 +67,9 @@ Read the form and extract every statement into one of four buckets. Do not blend
 | Confirmed fact | Explicitly stated in the form or a cited source |
 | Implied requirement | Strongly suggested by the narrative but never stated as a requirement |
 | Assumption | Something the developer would otherwise fill in silently |
-| Unknown | Required to build, and not answerable from the form |
+| Unknown | Required to build, and not answerable from the form or any other source in the handoff |
 
-The non-negotiable Power Desk rule applies here: **unknown facts are logged, not inferred.**
+The non-negotiable Power Desk rule applies here: **unknown facts are logged, not inferred.** Determinations are different: when the evidence supports a role, precedence, classification, or platform choice, the agent recommends it with citations for developer approval. A missing approval document is an approval to request, not a blocker.
 
 Pay particular attention to narrative success-criteria text. Client narratives routinely contain requirements that never appear in the checkbox sections. The narrative is usually the richest part of the form and the least structured.
 
