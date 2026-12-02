@@ -177,7 +177,7 @@ Inherits the Definition of Ready in `common-delivery-lifecycle.md`, plus:
 - Complexity tier and risk class are assigned
 - All Tier 1 questions are answered
 - A named business owner exists who is not the developer
-- Records and retention position is stated, even if the answer is "not a record"
+- Records and retention position is stated, even if the answer is "not a record". The MGP records default in `platform-decision-rules.md` counts as a stated position.
 - Data classification is stated, even if the answer is "public"
 - Recording/transcription and approved AI-boundary checks are complete or recorded as not applicable
 - External access, volume, supported devices/offline use, accessibility, licensing, and support positions are stated

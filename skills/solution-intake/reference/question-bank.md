@@ -23,14 +23,16 @@ Route every question to a role, not to "the client." Unrouted questions do not g
 3. When two departments disagree about process, who decides?
 4. Who is the first point of contact when something breaks?
 
-## Tier 1 — Records and retention
+## Records and retention (confirm before release; not blocking)
+
+The MGP records default in `platform-decision-rules.md` already answers the build questions: SharePoint is the system of record and the authoritative copy, and the solution never deletes anything. Ask these only to confirm the client's retention schedule before release. Do not hold architecture or build for them.
 
 5. Is the output of this process an official record?
-6. If yes, which system is the system of record, and what retention schedule applies?
+6. Which retention schedule applies to it?
 7. Does this content fall under public-records, FOIA, legal-hold, or eDiscovery obligations?
-8. If the content is also stored elsewhere, which copy is authoritative?
+8. When may the capture tool's transient copy be purged?
 
-Ask these on any request touching enforcement, adjudication, finance, personnel, permits, or inspections — regardless of what the constraints field says.
+Ask these on any request touching enforcement, adjudication, finance, personnel, permits, or inspections, regardless of what the constraints field says.
 
 ## Tier 1 — Access and data
 

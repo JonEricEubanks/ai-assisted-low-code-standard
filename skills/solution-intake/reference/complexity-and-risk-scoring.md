@@ -60,10 +60,10 @@ Risk is assessed by trigger, not by score. Any single trigger sets the class.
 | Risk class | Required before build | Required before release |
 |---|---|---|
 | Low | Named owner, acceptance criteria | Owner acceptance |
-| Moderate | Owner, permission model, retention position, support route | QA evidence, owner acceptance |
-| High | All of the above plus records decision, security review, rollback plan, named approver | Full traceability matrix, signed approval, rollback evidence, successor handoff |
+| Moderate | Owner, permission model, support route | QA evidence, owner acceptance, client retention schedule confirmed |
+| High | All of the above plus rollback plan and named approver. The MGP security baseline and records default apply (`platform-decision-rules.md`, MGP standard defaults). A separate security review is needed only for a departure from the baseline. | Full traceability matrix, security baseline verified by QA, client retention schedule confirmed, signed approval, rollback evidence, successor handoff |
 
-High-risk work may not proceed on an unstated records position. "We did not consider it" is not a position.
+High-risk work always has a stated records position: the MGP records default (nothing is deleted by the solution) applies unless the client states a stricter requirement.
 
 ## Honest statement of use
 
