@@ -4,7 +4,7 @@ Use this standard whenever a solution spans more than one app, flow, list, libra
 
 ## Required contracts
 
-- Identify the system of record for every business entity. If the solution uses Power Automate, keep its data in SharePoint lists and libraries unless an approved decision record says otherwise.
+- Identify the system of record for every business entity. If the solution uses Power Automate, its data always lives in SharePoint lists and libraries. No decision record can move it elsewhere. If SharePoint cannot meet a requirement, re-scope through intake.
 - When a capture tool such as Survey123 or Microsoft Forms keeps its own copy, record:
   - how each submission and its files reach SharePoint
   - the retention decision for the capture tool's copy
