@@ -41,6 +41,7 @@ This repository is designed to support parallel AI and developer work without cr
 ├── templates/
 │   ├── solution-intake.md
 │   ├── architecture-decision.md
+│   ├── data-mapping-contract.md
 │   ├── test-case.md
 │   ├── release-checklist.md
 │   └── handoff-checklist.md
