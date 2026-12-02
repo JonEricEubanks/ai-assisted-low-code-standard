@@ -8,6 +8,28 @@ Each rule maps an observable requirement to a component choice. Never select a c
 
 ---
 
+## MGP standard defaults
+
+Apply these defaults without asking.
+
+**Build environment:** always the Community Essentials tenant and its default Power Platform environment. This rule has no exceptions. SharePoint sites, lists, libraries, and flows are built there. Never ask the client for a tenant or environment, and never raise the environment as a question or blocker.
+
+For the security baseline and records position below, raise a question only when the evidence shows the client requires something different.
+
+**Security baseline:** Microsoft provides platform security: identity and sign-in, encryption, hosting, patching, and compliance certifications. MGP solutions add only this solution-level baseline:
+
+- Public forms are submit-only. Applicants cannot see other submissions.
+- SharePoint lists and libraries holding submissions use unique permissions, limited to the named staff group.
+- No anonymous or "anyone with the link" sharing.
+- Standard connectors only, unless premium licensing is approved at intake.
+- Flow connections are owned by a named person with a named backup.
+
+Independent QA verifies the baseline before release. A separate security review is required only when the solution departs from the baseline.
+
+**Records position:** the solution never deletes, expires, or purges records, including the capture tool's transient copy. Everything stays in SharePoint, with versioning on. The client applies its own retention schedule, so the client's records owner confirms that schedule before release. It does not block architecture or build.
+
+---
+
 ## Intake form selection
 
 **If** the request requires a public-facing or external intake form
@@ -45,7 +67,7 @@ If a requirement still cannot be met in SharePoint, stop and return the request 
 **then** a flow copies each submission and its files into SharePoint, and the SharePoint copy is the solution's working record
 **because** staff, reporting, normalization, and export then use one governed store.
 
-The capture tool's copy is transient intake only. Staff never work from it. Record its retention and purge owner as a records decision.
+The capture tool's copy is transient intake only. Staff never work from it. Under the MGP records default, the solution does not delete it; the client's records owner decides when it is purged.
 
 **If** Power Automate connects to Survey123
 **then** use the standard **Survey123** connector, and prove during architecture that standard actions can move submission files into SharePoint. Survey123's **Create report** action, for example, can produce a PDF that a flow saves to the library.
@@ -150,7 +172,7 @@ Normalization requirements:
 **because** cross-department visibility is the requirement most often assumed and least often specified.
 
 **If** the output supports enforcement, adjudication, finance, or personnel action
-**then** treat it as records-bearing and require a records decision
+**then** treat it as records-bearing and apply the MGP records default (above), with the client confirming its retention schedule before release
 **because** the retention obligation attaches to the content regardless of where it is stored.
 
 **If** the solution replaces institutional knowledge held by individuals

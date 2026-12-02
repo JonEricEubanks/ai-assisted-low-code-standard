@@ -52,7 +52,17 @@ Keep each **Connection Test.docx** synthetic-only and in the folder above. Deleg
 
 If browser sign-in is cancelled or fails, the checker stops that tenant's SharePoint test with a blocker instead of retrying. If your account cannot use an onboarding app or read its test folder, ask IT / the platform owner for access; do not create applications or grant permissions during onboarding.
 
-The checker also prints a **MGP Delivery** prompt under **Next: verify access in Copilot**. Copy that prompt into Copilot Chat, not the terminal, to test the agent separately. CLI success does **not** prove that Copilot has a SharePoint tool. The approved CLI/REST test is an onboarding access check, not a general-purpose client handoff reader.
+The checker also prints a **MGP Delivery** prompt under **Next: verify access in Copilot**. Copy that prompt into Copilot Chat, not the terminal, to test the agent separately. CLI success does **not** prove that Copilot has a SharePoint tool. The setup checker is an onboarding access check only.
+
+To read a client handoff, the MGP Delivery agent runs `scripts/Get-HandoffEvidence.ps1` itself:
+
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Get-HandoffEvidence.ps1 -FolderUrl '<folder URL>'`
+
+- It reuses the saved read-only Community Essentials login, or opens the browser sign-in so you only have to sign in. Use `-DeviceCode` when no browser can open.
+- It lists and downloads every file in the folder to a temporary folder outside the repository.
+- It extracts text locally. Word, Excel, and PowerPoint files are parsed, and PDFs and images are read with Windows OCR, so scanned emails are included.
+- It writes a `manifest.json` that marks any file it couldn't read as not reviewed.
+- It performs only GET requests and sends no content to any external service. Delete the temporary folder after the intake record is written.
 
 The optional `-SharePointFolderUrl` parameter overrides the folder in the Copilot prompt for an authorized project; the automatic CLI test runs only for the default synthetic folder. Supply only the HTTPS SharePoint folder URL, not the PowerShell command. A supplied value that is not an HTTPS URL with a hostname ending in `.sharepoint.com` is rejected with an explicit error before local checks run. URL validation does not prove that the link targets a folder or that the agent can access it.
 

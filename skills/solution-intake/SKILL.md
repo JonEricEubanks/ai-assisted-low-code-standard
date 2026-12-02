@@ -45,6 +45,8 @@ Treat the package as supplemental evidence. Product Owner acceptance confirms sp
 
 Assign each source a stable `SRC-##` ID. Record title/type, date, provider or participants, locator method, data classification, access boundary, retention status, and whether it is inside the approved AI boundary.
 
+For a SharePoint handoff folder, read every file with `scripts/Get-HandoffEvidence.ps1`. It signs in with the read-only onboarding app and extracts text locally, using Windows OCR for scanned PDFs and images. Only a file with no recoverable text is unreviewed. Apply source precedence: a later dated decision by an accountable client role supersedes an earlier draft. Record what was superseded.
+
 If recording or transcription is planned, first confirm the approved platform, participant notice/consent, storage and access, records/retention treatment, and permitted AI processing. If a check is unresolved, use approved non-recorded notes or stop; never treat inaccessible or unapproved content as reviewed.
 
 ### 2. Parse into four buckets
@@ -89,11 +91,17 @@ Format: persona + action + observable outcome + condition. Preserve or assign st
 
 ### 8. Build the question set
 
-Apply `reference/question-bank.md`. Select Tier 1 questions only for round one. Cap at eight. Route each to a named role.
+Before asking anything, check each candidate question against all the evidence. Classify it as:
+
+- **Answered by evidence:** cite the source and locator. Do not ask it.
+- **Determined, needs approval:** recommend an answer from the evidence and include it in the approval plan. This covers roles such as Product Owner, source precedence, tier and risk, platform shape, and missing approval records.
+- **Blocker:** the evidence does not answer it, and it gates the next stage. List the sources checked.
+
+Apply `reference/question-bank.md` to the blockers only. Select Tier 1 questions only for round one. Cap at eight. Route each to a named role.
 
 ### 9. Assign disposition
 
-Ready, Discovery, or Re-scope, with the reason stated. Ready requires both assigned risk/complexity and closure of every Tier 1 question.
+Ready, Discovery, or Re-scope, with the reason stated. Ready requires both assigned risk/complexity and closure of every Tier 1 question. Present the disposition and every evidence-based determination as one plan for the developer to approve. Record approvals given in chat with name, date, and scope.
 
 ### 10. Write the brief
 
@@ -103,7 +111,7 @@ Populate `templates/solution-intake.md` and produce the outputs below.
 
 Stop and escalate rather than proceeding when:
 
-- No accountable business owner exists
+- No accountable business owner exists or can be identified from the evidence
 - The request requires external or public access
 - The request replaces a system of record
 - Sensitive data has no approved handling boundary
