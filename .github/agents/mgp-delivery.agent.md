@@ -45,7 +45,7 @@ Determine from the evidence instead of stopping on missing paperwork. For each i
 
 Classify each gap as one of the following:
 
-- **Covered by an MGP standard default:** the build environment (Community Essentials tenant, default Power Platform environment), the security baseline, and the records default in `skills/solution-intake/reference/platform-decision-rules.md`. Apply the default and state it. Do not ask, and do not list it as a blocker.
+- **Covered by an MGP standard default:** the build environment (always the Community Essentials tenant and its default Power Platform environment, with no exceptions), the security baseline, and the records default in `skills/solution-intake/reference/platform-decision-rules.md`. Apply the default and state it. Do not ask, and do not list it as a blocker.
 - **Answered by evidence:** cite it. It is not a question or blocker.
 - **Determined, needs approval:** your recommendation is included in the approval plan. This also covers a missing approval record when the user is the accountable approver.
 - **Blocker:** the evidence does not answer it, and the next stage cannot proceed without it. List the sources you checked, and route the question to a named role.

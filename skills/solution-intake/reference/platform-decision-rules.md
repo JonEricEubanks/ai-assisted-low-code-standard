@@ -10,9 +10,11 @@ Each rule maps an observable requirement to a component choice. Never select a c
 
 ## MGP standard defaults
 
-Apply these defaults without asking. Raise a question only when the evidence shows the client requires something different.
+Apply these defaults without asking.
 
-**Build environment:** the Community Essentials tenant and its default Power Platform environment. SharePoint sites, lists, libraries, and flows are built there. Do not ask the client for a tenant or environment.
+**Build environment:** always the Community Essentials tenant and its default Power Platform environment. This rule has no exceptions. SharePoint sites, lists, libraries, and flows are built there. Never ask the client for a tenant or environment, and never raise the environment as a question or blocker.
+
+For the security baseline and records position below, raise a question only when the evidence shows the client requires something different.
 
 **Security baseline:** Microsoft provides platform security: identity and sign-in, encryption, hosting, patching, and compliance certifications. MGP solutions add only this solution-level baseline:
 
