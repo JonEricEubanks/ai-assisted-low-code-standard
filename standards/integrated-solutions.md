@@ -4,8 +4,12 @@ Use this standard whenever a solution spans more than one app, flow, list, libra
 
 ## Required contracts
 
-- Identify the system of record for every business entity.
+- Identify the system of record for every business entity. If the solution uses Power Automate, keep its data in SharePoint lists and libraries unless an approved decision record says otherwise.
+- When a capture tool such as Survey123 or Microsoft Forms keeps its own copy, record:
+  - how each submission and its files reach SharePoint
+  - the retention decision for the capture tool's copy
 - Define data ownership, identifiers, schemas, inputs, outputs, and error semantics.
+- Define a versioned data-mapping contract (`templates/data-mapping-contract.md`) for every export to a legacy or line-of-business system. Keep the raw values, store normalized values separately, and track export status so a record is never exported twice.
 - Map app-to-flow, flow-to-SharePoint, connector, approval, document, and notification boundaries.
 - Record identities, connections, permissions, environment variables, solution dependencies, and licenses.
 - Define failure boundaries, replay/idempotency, recovery, rollback, monitoring, and support.
@@ -26,4 +30,3 @@ Every change must list:
 ## Release rule
 
 An integrated solution cannot release when a critical dependency is unknown, an integration failure has no observable signal, or a successor cannot identify the responsible owner and recovery procedure.
-
