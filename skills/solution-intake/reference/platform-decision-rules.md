@@ -24,10 +24,27 @@ Each rule maps an observable requirement to a component choice. Never select a c
 
 ## Data layer
 
+**SharePoint is the default data layer for every solution that uses Power Automate.**
+
+**If** the solution includes Power Automate
+**then** store the solution's data in SharePoint: a list for structured records and a document library for files
+**because** every MGP client already has SharePoint in Microsoft 365 at no added license cost, and it integrates with Power Automate through standard connectors
+**unless** an approved architecture decision record documents a threshold below (volume, relational integrity, row-level security, transactions) and its licensing impact.
+
+**If** a capture tool keeps its own copy of submissions (for example, Survey123 hosted feature layers or Microsoft Forms responses)
+**then** a flow copies each submission and its files into SharePoint, and the SharePoint copy is the solution's working record
+**because** staff, reporting, normalization, and export then use one governed store
+**unless** an approved architecture decision record keeps the data in the capture tool. In either case, record the retention of the capture tool's copy as a records decision.
+
+**If** Power Automate connects to Survey123
+**then** use the standard **Survey123** connector, and prove during architecture that standard actions can move submission files into SharePoint. Survey123's **Create report** action, for example, can produce a PDF that a flow saves to the library.
+**because** the ArcGIS Connectors for Power Automate and the HTTP action are premium, and attachment URLs on secured layers may require a token
+**unless** premium licensing is approved at intake. If no standard path is proven, record the gap and the fallback (for example, a staff download step) in the architecture decision record.
+
 **If** the solution tracks a business entity with a lifecycle and status
 **then** a SharePoint list
 **because** it provides versioning, permissions, views, and native Power Platform integration without additional licensing
-**unless** the entity exceeds roughly 100,000 active items, requires complex relational integrity, requires row-level security at scale, or requires true transactional behavior — in which case escalate to Dataverse and record the licensing impact.
+**unless** the entity exceeds roughly 100,000 active items, requires complex relational integrity, requires row-level security at scale, or requires true transactional behavior — in which case escalate to Dataverse through an approved architecture decision record and record the licensing impact.
 
 **If** the solution stores photos or documents as evidence
 **then** a document library with content types and metadata
@@ -42,6 +59,33 @@ Each rule maps an observable requirement to a component choice. Never select a c
 **If** the same reference values appear across multiple lists
 **then** a single reference list
 **because** choice columns drift and cannot be audited.
+
+## Legacy-system export and data normalization
+
+**If** solution data must be entered into, imported to, or sent to a legacy or line-of-business system (for example, BS&A)
+**then** normalize the data in SharePoint and export it according to a versioned field-mapping contract (`templates/data-mapping-contract.md`)
+**because** captured values are inconsistent, and each target system expects its own fields, formats, codes, and entry order
+**unless** the target system validates and transforms every field itself. If so, record that in the contract.
+
+Normalization requirements:
+
+- Keep the submitted raw values unchanged and store normalized values in separate columns. The raw values are what the submitter attested to.
+- Apply each format rule from the mapping contract:
+  - dates and times
+  - phone numbers
+  - postal codes and states
+  - names and addresses
+  - numbers
+  - yes/no values
+  - choice values mapped to target-system codes through a reference list
+- Record a normalization status (`Normalized`, `Needs review`), and send `Needs review` items to staff. Never guess a missing or invalid value.
+- Record an export status and date on each item, so an item is never exported or entered twice.
+- Produce the export in the form the target accepts:
+  - a SharePoint view ordered to match manual entry
+  - a CSV or Excel file stored in the document library
+  - a wrapper flow when the target has an approved API
+
+  If the export writes directly to the target system, the external-write rule below applies.
 
 ## Application layer
 
@@ -121,6 +165,8 @@ The default shape is a starting hypothesis, not a design. It is replaced by the 
 
 - Naming a component without naming the requirement
 - Choosing Dataverse without recording the licensing impact
+- Keeping Power Automate solution data outside SharePoint without an approved architecture decision record
+- Exporting to a legacy system without a field-mapping contract
 - Promising offline capability without confirming device management and data volume
 - Assuming an existing identity group exists without verification
 - Designing the screens — intake defines what, architecture defines how

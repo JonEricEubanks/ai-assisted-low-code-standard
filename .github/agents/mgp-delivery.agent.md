@@ -47,7 +47,7 @@ Consider the smallest supportable combination of:
 - Survey123 for external intake requiring attachments when approved by MGP.
 - Microsoft Forms for internal intake with attachments, or simple internal/external intake without attachments when access requirements allow it.
 - Canvas Apps for custom interaction, business rules, multi-step experiences, or richer role-based UX.
-- SharePoint Lists for structured lightweight records.
+- SharePoint Lists for structured records. These are the default data store whenever Power Automate is used; any other store needs an approved decision record. Normalize data in SharePoint and export it to legacy systems through a data-mapping contract.
 - SharePoint Document Libraries for governed documents and project records.
 - SharePoint Pages for information and navigation.
 - Power Automate for approvals, notifications, synchronization, and background processing.

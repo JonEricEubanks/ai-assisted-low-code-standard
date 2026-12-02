@@ -11,9 +11,9 @@ Approved intake, requirements, current inventory, environment constraints, and o
 
 ## Procedure
 
-1. Identify the system of record and ownership for every entity.
+1. Identify the system of record and ownership for every entity. When the solution uses Power Automate, store its data in SharePoint lists and libraries, and copy submissions from capture tools into SharePoint. Keeping data anywhere else requires an approved decision record under `skills/solution-intake/reference/platform-decision-rules.md` (Data layer).
 2. Map apps, flows, SharePoint assets, identities, connectors, and external systems.
-3. Define schemas and integration contracts.
+3. Define schemas and integration contracts. When data feeds a legacy or line-of-business system, complete `templates/data-mapping-contract.md`. It covers raw and normalized columns, format rules, code maps, review handling, export status, and the export format.
 4. Decide environments, solutions, connection references, variables, and deployment order.
 5. Assess security, DLP, licensing, accessibility, records, retention, telemetry, support, and recovery.
 6. Map upstream/downstream impact and required regression.
@@ -22,5 +22,4 @@ Approved intake, requirements, current inventory, environment constraints, and o
 
 ## Output
 
-Architecture diagram, component inventory, decision records, impact map, risks, and regression scope.
-
+Architecture diagram, component inventory, decision records, data-mapping contracts for any legacy export, impact map, risks, and regression scope.
